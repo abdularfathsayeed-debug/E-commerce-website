@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShoeHub | Premium Footwear</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="container">
+        <aside class="sidebar" id="sidebar">
+            <div class="logo">SHOE<span>HUB</span></div>
+            <div class="close-sidebar" onclick="toggleSidebar()">
+        <i class="fas fa-times"></i>
+    </div>
+    
+    <ul class="nav-links">
+        </ul>
+            
+            <ul class="nav-links">
+                <li class="active" onclick="filterSelection('all', this)">
+                    <i class="fas fa-border-all"></i> All Shoes
+                </li>
+                <li onclick="filterSelection('sports', this)">
+                    <i class="fas fa-running"></i> Sports
+                </li>
+                <li onclick="filterSelection('casual', this)">
+                    <i class="fas fa-shoe-prints"></i> Casual
+                </li>
+                <li onclick="filterSelection('formal', this)">
+                    <i class="fas fa-user-tie"></i> Formal
+                </li>
+            </ul>
+
+            <div class="cart-summary-sidebar" onclick="toggleCart()" style="cursor: pointer;">
+                <p><i class="fas fa-shopping-cart"></i> Cart: <span id="cart-count">0</span></p>
+            </div>
+        </aside>
+
+        <main class="main-content" id="main-content">
+          <header class="top-brand-header">
+    <div class="header-left">
+        <div class="menu-toggle" onclick="toggleSidebar()">
+            <i class="fas fa-bars" id="menu-icon"></i> 
+        </div>
+        <div class="header-logo">SHOE<span>HUB</span></div>
+    </div>
+
+    <div class="header-right">
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Search shoes...">
+            <i class="fas fa-search"></i>
+        </div>
+    </div>
+</header>
+
+<h1 id="page-title">All Collection</h1>
+
+            <div id="product-grid" class="grid-container">
+                </div>
+        </main>
+    </div>
+
+    <div id="cart-modal" class="cart-modal-overlay">
+        <div class="cart-modal-content">
+            <div class="cart-header">
+                <h2>Your Shopping Cart</h2>
+                <span class="close-btn" onclick="toggleCart()">&times;</span>
+            </div>
+            <div id="cart-items-container">
+                <p class="empty-msg">Your cart is empty.</p>
+            </div>
+            <div class="cart-footer">
+                <div class="total-row">
+                    <span>Total Amount:</span>
+                   <span id="cart-total-price">₹0.00</span>
+                </div>
+                <button class="checkout-btn" onclick="placeOrder()">Place Order</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
